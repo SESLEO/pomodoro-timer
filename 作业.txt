@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍅 番茄钟 - 专注时间管理</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍅 番茄工作法</h1>
+            <p class="subtitle">专注工作，高效生活</p>
+        </header>
+
+        <!-- 模式选择 -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="pomodoro">
+                <span class="icon">🍅</span>
+                <span class="label">专注模式</span>
+                <span class="time">25:00</span>
+            </button>
+            <button class="mode-btn" data-mode="shortBreak">
+                <span class="icon">☕</span>
+                <span class="label">短休息</span>
+                <span class="time">5:00</span>
+            </button>
+            <button class="mode-btn" data-mode="longBreak">
+                <span class="icon">🌴</span>
+                <span class="label">长休息</span>
+                <span class="time">15:00</span>
+            </button>
+        </div>
+
+        <!-- 计时器显示 -->
+        <div class="timer-container">
+            <div class="timer-display" id="timerDisplay">
+                <span class="minutes" id="minutes">25</span>
+                <span class="colon">:</span>
+                <span class="seconds" id="seconds">00</span>
+            </div>
+            
+            <!-- 进度环 -->
+            <div class="progress-ring">
+                <svg width="300" height="300">
+                    <circle class="progress-ring-circle-bg" cx="150" cy="150" r="140"/>
+                    <circle class="progress-ring-circle" id="progressCircle" cx="150" cy="150" r="140"/>
+                </svg>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button class="control-btn primary" id="startBtn">
+                    <span class="btn-icon">▶️</span>
+                    <span>开始</span>
+                </button>
+                <button class="control-btn secondary" id="pauseBtn" style="display: none;">
+                    <span class="btn-icon">⏸️</span>
+                    <span>暂停</span>
+                </button>
+                <button class="control-btn" id="resetBtn">
+                    <span class="btn-icon">🔄</span>
+                    <span>重置</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 任务统计 -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="completedPomodoros">0</div>
+                <div class="stat-label">已完成番茄钟</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalFocusTime">0</div>
+                <div class="stat-label">专注时长 (分钟)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="currentStreak">0</div>
+                <div class="stat-label">当前连续</div>
+            </div>
+        </div>
+
+        <!-- 任务列表 -->
+        <div class="tasks-container">
+            <h2>📋 今日任务</h2>
+            <div class="task-input-wrapper">
+                <input type="text" id="taskInput" placeholder="添加新任务..." maxlength="50">
+                <button class="add-btn" id="addTaskBtn">➕</button>
+            </div>
+            <ul class="task-list" id="taskList">
+                <!-- 任务将动态添加到这里 -->
+            </ul>
+        </div>
+
+        <!-- 设置面板 -->
+        <div class="settings-container">
+            <h2>⚙️ 设置</h2>
+            <div class="setting-item">
+                <label>专注时长 (分钟)</label>
+                <input type="number" id="pomodoroTime" value="25" min="1" max="60">
+            </div>
+            <div class="setting-item">
+                <label>短休息时长 (分钟)</label>
+                <input type="number" id="shortBreakTime" value="5" min="1" max="30">
+            </div>
+            <div class="setting-item">
+                <label>长休息时长 (分钟)</label>
+                <input type="number" id="longBreakTime" value="15" min="1" max="60">
+            </div>
+            <div class="setting-item">
+                <label>长休息间隔 (个番茄钟)</label>
+                <input type="number" id="longBreakInterval" value="4" min="2" max="10">
+            </div>
+            <div class="setting-item checkbox">
+                <input type="checkbox" id="autoStartBreaks" checked>
+                <label for="autoStartBreaks">自动开始休息</label>
+            </div>
+            <div class="setting-item checkbox">
+                <input type="checkbox" id="soundEnabled" checked>
+                <label for="soundEnabled">启用提示音</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频文件 -->
+    <audio id="alarmSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbqWEyMmih0NupYTIyaKHQ26lhMjJoodDbqWEyMmih0NupYTIy" type="audio/wav">
+    </audio>
+
+    <!-- 引入脚本 -->
+    <script src="js/timer.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
